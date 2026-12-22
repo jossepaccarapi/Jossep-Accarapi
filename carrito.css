@@ -1,0 +1,117 @@
+/* =====================================================================
+   TAPPEAME E.I.R.L. — Páginas y tienda con carrito
+   Usa las variables, tipografía y botones del sitio (styles.css).
+   ===================================================================== */
+
+/* ---------- Navegación por páginas ---------- */
+main > .pg-oculta{display:none!important}
+main > .pg-entra{animation:pgEntra .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgEntra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#nav-principal a[aria-current="page"]{background:var(--ice-2);color:var(--navy);border-radius:99px}
+
+/* ---------- Botón del carrito en la cabecera ---------- */
+.btn-carrito{position:relative}
+.cr-contador{position:absolute;top:-4px;right:-4px;min-inline-size:20px;block-size:20px;padding:0 5px;border-radius:99px;background:#E5484D;color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 2px var(--paper)}
+.cr-contador[hidden]{display:none}
+.cr-salta{animation:crSalta .45s ease}
+@keyframes crSalta{0%,100%{transform:scale(1)}40%{transform:scale(1.18)}70%{transform:scale(.95)}}
+
+/* ---------- Tienda ---------- */
+.cr-tienda{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(1.5rem,1rem + 2.5vw,3rem);align-items:start}
+.cr-catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
+.cr-producto{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius-l);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cr-producto:hover,.cr-producto:focus-within{transform:translateY(-4px);border-color:var(--signal-ink);box-shadow:0 26px 44px -30px rgba(19,48,107,.7)}
+.cr-vitrina{background:radial-gradient(120% 90% at 50% 10%,#fff 0%,var(--ice) 55%,var(--ice-2) 100%);padding:1.4rem 1rem 1rem;display:grid;place-items:center}
+.cr-cuerpo{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.cr-cuerpo h3{margin:0;font-size:1.1rem}
+.cr-cuerpo p{margin:0;font-size:.88rem;color:var(--muted)}
+.cr-cuerpo .cr-precio{font-size:1.15rem;font-weight:700;color:var(--ink);margin:.2rem 0 .3rem}
+.cr-cuerpo .cr-precio small{font-weight:400;color:var(--muted);font-size:.8rem}
+.cr-etq{font-size:.8rem;font-weight:600;color:var(--navy)}
+.cr-select{font:inherit;font-size:.9rem;padding:.5rem .7rem;border-radius:var(--radius-s);border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.cr-fila{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.7rem;flex-wrap:wrap}
+.cr-cant button{inline-size:36px;block-size:36px;font-size:1.1rem}
+.cr-cant input{inline-size:56px;font-size:1rem;padding:.35rem}
+.cr-agregar{min-height:42px;padding:.5rem 1rem}
+
+/* Placa dibujada con CSS */
+.cr-placa{position:relative;inline-size:120px;block-size:150px;border-radius:12px 12px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding-bottom:16px;box-shadow:0 18px 26px -16px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12);transform:perspective(500px) rotateY(-10deg);transition:transform .35s}
+.cr-producto:hover .cr-placa{transform:perspective(500px) rotateY(6deg)}
+.cr-marca{font-weight:700;font-size:.82rem;letter-spacing:.02em}
+.cr-nfc{inline-size:44px;block-size:44px;border-radius:50%;display:grid;place-items:center}
+.cr-qr{inline-size:30px;block-size:30px;border-radius:6px;display:grid;place-items:center;background:#fff;color:#111}
+.cr-base{position:absolute;bottom:-10px;left:-8px;right:-8px;block-size:16px;border-radius:5px;background:linear-gradient(180deg,#c9965f,#9a6a43);box-shadow:0 6px 10px -6px rgba(0,0,0,.6)}
+.cr-neg{background:linear-gradient(150deg,#2b3040,#0f121a);color:#fff}
+.cr-neg .cr-nfc{background:#fff;color:var(--navy)}
+.cr-bla{background:linear-gradient(150deg,#ffffff,#e4ebf5);color:var(--navy)}
+.cr-bla .cr-nfc{background:var(--navy);color:#fff}
+.cr-bla .cr-qr{box-shadow:inset 0 0 0 1px #c9d4e6}
+.cr-bam{background:repeating-linear-gradient(90deg,#d7b077 0 9px,#cfa66b 9px 11px,#dcb983 11px 22px);color:#3b2510}
+.cr-bam .cr-nfc{background:#3b2510;color:#f4dfb8}
+.cr-placa-chica{inline-size:44px;block-size:56px;gap:.15rem;padding-bottom:6px;border-radius:6px 6px 3px 3px;transform:none;box-shadow:0 8px 12px -8px rgba(0,0,0,.6)}
+.cr-placa-chica .cr-marca,.cr-placa-chica .cr-qr{display:none}
+.cr-placa-chica .cr-nfc{inline-size:22px;block-size:22px}
+.cr-placa-chica .cr-nfc svg{inline-size:13px;block-size:13px}
+.cr-placa-chica .cr-base{bottom:-5px;left:-4px;right:-4px;block-size:7px}
+
+/* Resumen del carrito (en la página y en el panel) */
+.cr-caja{background:var(--paper);border-radius:var(--radius-l);padding:1.2rem 1.3rem;border:1.5px solid var(--line);box-shadow:0 30px 60px -45px rgba(0,0,0,.6);margin-bottom:1.2rem}
+.cr-caja h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .8rem}
+.cr-lista{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
+.cr-item{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.cr-item-info{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);line-height:1.35}
+.cr-item-info strong{color:var(--ink);font-size:.95rem}
+.cr-item-der{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem}
+.cr-mini{display:flex;align-items:center;gap:.35rem;border:1.5px solid var(--line);border-radius:99px;padding:2px}
+.cr-mini button{inline-size:28px;block-size:28px;border:0;border-radius:50%;background:var(--ice);color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.cr-mini button:hover{background:var(--ice-2)}
+.cr-mini span{min-inline-size:22px;text-align:center;font-weight:700;color:var(--navy)}
+.cr-sub{font-size:.92rem;color:var(--ink)}
+.cr-quitar,.cr-vaciar{background:none;border:0;padding:0;font:inherit;font-size:.8rem;color:var(--err);text-decoration:underline;cursor:pointer}
+.cr-vaciar{margin-top:.6rem}
+.cr-totales{margin:.8rem 0 0;display:grid;gap:.25rem}
+.cr-totales div{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.cr-totales dd{margin:0;color:var(--ink)}
+.cr-totales .cr-total{margin-top:.3rem;padding-top:.5rem;border-top:2px solid var(--line);font-size:1.15rem;font-weight:700}
+.cr-totales .cr-total dt,.cr-totales .cr-total dd{color:var(--navy)}
+.cr-vacio{display:grid;place-items:center;text-align:center;color:var(--muted);padding:1.2rem .5rem}
+.cr-vacio svg{color:var(--line);margin-bottom:.4rem}
+.cr-vacio p{margin:0}
+
+/* Panel lateral (dentro de una capa fija que recorta: así no aparece barra horizontal) */
+.cr-capa{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}
+.cr-capa > *{pointer-events:auto}
+.cr-fondo{position:absolute;inset:0;background:rgba(12,31,73,.45);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:900}
+.cr-fondo.abierto{opacity:1;pointer-events:auto}
+.cr-capa > .cr-fondo:not(.abierto){pointer-events:none}
+.cr-panel{position:absolute;top:0;right:0;bottom:0;inline-size:min(420px,100%);background:var(--paper);z-index:901;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.7,.2,1);box-shadow:-30px 0 60px -30px rgba(0,0,0,.5)}
+.cr-panel.abierto{transform:none;visibility:visible}
+.cr-panel:not(.abierto){visibility:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s .32s}
+.cr-panel-cab{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.cr-panel-cab h2{font-size:1.25rem;margin:0;display:flex;align-items:center;gap:.5rem}
+.cr-panel-cuerpo{flex:1;overflow:auto;padding:.4rem 1.2rem 1rem}
+.cr-panel-pie{padding:1rem 1.2rem;border-top:1px solid var(--line);display:grid;gap:.5rem}
+.cr-panel-pie .btn{inline-size:100%}
+body.cr-bloqueo{overflow:hidden}
+
+/* Mensaje "agregado" */
+.cr-toast{position:absolute;left:50%;bottom:1.4rem;transform:translate(-50%,140%);z-index:950;display:flex;align-items:center;gap:.6rem;background:var(--navy);color:#fff;padding:.7rem .8rem .7rem 1rem;border-radius:99px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);font-size:.9rem;transition:transform .3s cubic-bezier(.2,.7,.2,1);max-inline-size:calc(100% - 2rem)}
+.cr-toast.visible{transform:translate(-50%,0)}
+.cr-toast:not(.visible){pointer-events:none}
+.cr-toast svg{color:#7CE0A8;flex:none}
+.cr-toast-btn{background:#fff;color:var(--navy);border:0;border-radius:99px;padding:.35rem .8rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+
+@media (max-width:980px){.cr-tienda{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){main > .pg-entra,.cr-salta{animation:none}.cr-panel,.cr-toast,.cr-placa{transition:none}}
+html.alto-contraste .cr-producto,html.alto-contraste .cr-caja,html.alto-contraste .cr-panel{background:#fff!important;color:#000!important;border-color:#000!important}
+
+/* ---------- Cabecera en dos filas en pantallas grandes ----------
+   El menú completo no cabía junto al logo y los botones (se cortaba "Contacto",
+   WhatsApp y el carrito). Arriba: logo + botones; abajo: menú centrado. */
+@media (min-width:1241px){
+  .cabecera .contenedor{flex-wrap:wrap;row-gap:0;min-height:0;padding-top:.45rem}
+  .cabecera .acciones-cabecera{margin-left:auto}
+  .cabecera .nav-principal{order:3;flex-basis:100%;margin-left:0;padding:.15rem 0 .45rem}
+  .cabecera .nav-principal ul{justify-content:center;flex-wrap:wrap}
+  html{scroll-padding-top:calc(var(--notice-h) + 130px)}
+}

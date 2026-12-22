@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tappeame E.I.R.L. · Placas NFC y QR para negocios de Juliaca y Puno (proyecto académico)</title>
+<meta name="description" content="Proyecto empresarial académico: placas físicas con chip NFC y código QR configurados para negocios presenciales de Juliaca y Puno.">
+<meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2313306B'/%3E%3Cpath d='M30 22a14 14 0 0 1 0 20M36 17a21 21 0 0 1 0 30' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--
+  ==========================================================================
+  TAPPEAME E.I.R.L. — SITIO WEB ACADÉMICO (prototipo)
+  --------------------------------------------------------------------------
+  · Archivo autónomo: fuentes, imágenes e íconos están incrustados.
+  · No usa CDNs, analíticas, píxeles de seguimiento, mapas incrustados
+    ni servicios externos. Funciona abierto como archivo local.
+  · Datos editables: ver el objeto CONFIG al inicio del <script>.
+  · Fuente de contenido: Informe empresarial Tappeame E.I.R.L. (Word).
+  ==========================================================================
+-->
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pedidos.css">
+<link rel="stylesheet" href="carrito.css">
+<link rel="stylesheet" href="gerencia.css">
+</head>
+<body>
+
+<!-- Íconos SVG reutilizables (genéricos; no son logotipos oficiales de terceros) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 8.5a5 5 0 0 1 0 7M11.5 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></g><path fill="currentColor" d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2h-3zM14 18h2v3h-2z"/></symbol>
+    <symbol id="i-estrella" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 10.5c.5 2 2 3.5 4 4"/></symbol>
+    <symbol id="i-camara" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-menu-digital" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 2 20h20z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-contraste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></symbol>
+    <symbol id="i-arriba" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="m3.5 6 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-galleta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 4 3.5 3 3 0 0 0 5 5.5z"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="14" cy="15" r="1.2" fill="currentColor"/><circle cx="9" cy="15.5" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-moneda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.7 0-2.8.9-2.8 2.1 0 2.8 5.8 1.5 5.8 4.3 0 1.2-1.2 2.1-3 2.1-1.3 0-2.5-.6-3-1.6M12 6v1.8M12 16.3V18"/></symbol>
+    <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 20c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3M16 4.9a3.2 3.2 0 0 1 0 6.2M18 14.9c1.6.8 2.7 2.4 3 5.1"/></symbol>
+    <symbol id="i-tienda" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M10 20v-5h4v5"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm0 17.3a7.8 7.8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A7.8 7.8 0 1 1 12 19.8zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></symbol>
+  </defs>
+</svg>
+
+<noscript><p style="background:#FFE08A;color:#3A2A00;margin:0;padding:.7rem 1rem;text-align:center">Algunas secciones interactivas (diseños, galería y preguntas) requieren JavaScript activado.</p></noscript>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<!-- ============ AVISO ACADÉMICO FIJO ============ -->
+<div class="aviso" id="aviso" role="region" aria-label="Aviso académico">
+  <div class="contenedor">
+    <svg width="20" height="20" aria-hidden="true"><use href="#i-alerta"/></svg>
+    <p><strong>AVISO ACADÉMICO:</strong> <span class="texto-largo">Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</span><span class="texto-corto"> Proyecto académico, sin operaciones comerciales.</span></p>
+    <button type="button" id="aviso-toggle" aria-expanded="false" aria-controls="aviso">Leer completo</button>
+    <button type="button" class="cerrar-aviso" id="aviso-cerrar" aria-label="Cerrar aviso académico" title="Cerrar aviso académico"><svg width="18" height="18" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </div>
+</div>
+
+<!-- ============ CABECERA ============ -->
+<header class="cabecera" id="cabecera">
+  <div class="contenedor">
+    <img class="logo-una-mini" src="img/logo-una-mini.png" alt="Universidad Nacional del Altiplano" title="Universidad Nacional del Altiplano">
+    <a class="marca" href="#inicio" aria-label="Tappeame E.I.R.L., ir al inicio"><img src="img/logo-tappeame.png" alt="Logotipo de Tappeame E.I.R.L." width="160" height="42"></a>
+    <nav class="nav-principal" id="nav-principal" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#empresa">Sobre Tappeame</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#producto">Producto</a></li>
+        <li><a href="#disenos">Diseños</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#pedir">Pedir</a></li>
+        <li><a href="#impacto">ODS y seguridad</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="acciones-cabecera">
+      <button type="button" class="icon-btn" id="btn-contraste" aria-pressed="false" title="Alto contraste"><svg width="22" height="22" aria-hidden="true"><use href="#i-contraste"/></svg><span class="visualmente-oculto">Activar modo de alto contraste</span></button>
+      <a class="btn btn-wa btn-chico btn-wa-cab" data-wa="cabecera" href="#contacto"><svg width="18" height="18" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <button type="button" class="icon-btn btn-gerencia" data-gerencia title="Acceso de gerencia"><svg width="20" height="20" aria-hidden="true"><use href="#i-candado"/></svg><span class="visualmente-oculto">Acceso de gerencia</span></button>
+      <button type="button" class="icon-btn btn-carrito" id="btn-carrito" aria-expanded="false" aria-controls="cr-panel" title="Carrito"><svg width="22" height="22" aria-hidden="true"><use href="#i-carrito"/></svg><span class="visualmente-oculto">Abrir carrito</span><span class="cr-contador" id="cr-contador" hidden>0</span></button>
+      <button type="button" class="icon-btn boton-menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal"><svg width="22" height="22" aria-hidden="true" id="ico-menu"><use href="#i-menu"/></svg><span class="visualmente-oculto" id="txt-menu">Abrir menú</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<!-- ============ 1. INICIO ============ -->
+<section class="hero" id="inicio" aria-labelledby="titulo-hero">
+  <div class="contenedor">
+    <div class="decoracion-redes" aria-hidden="true">
+      <span class="logo-red-social facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v4h4v-4h3l1-4h-4V9c0-.7.3-1 1-1Z"/></svg></span>
+      <span class="logo-red-social instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.8" r="1.2"/></svg></span>
+      <span class="logo-red-social google" title="Google"><svg viewBox="0 0 24 24"><path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5a4.7 4.7 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3-4.4 3-7.5Z"/><path d="M12 22c2.7 0 5-.9 6.7-2.3l-3.3-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.8-1.8-5.6-4.2H3v2.7A10.1 10.1 0 0 0 12 22Z" fill="#34a853"/><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.4H3a10 10 0 0 0 0 9.2l3.4-2.7Z" fill="#fbbc05"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2a10.1 10.1 0 0 0-9 5.4l3.4 2.7C7.2 7.7 9.4 5.9 12 5.9Z" fill="#ea4335"/></svg></span>
+      <span class="logo-red-social whatsapp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a8.8 8.8 0 0 0-7.6 13.4L3 21l4.8-1.3A8.8 8.8 0 1 0 12 3Zm0 15.9a7.1 7.1 0 0 1-3.6-1l-.3-.2-2.8.7.8-2.7-.2-.3A7.1 7.1 0 1 1 12 18.9Zm3.9-5.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1a5.9 5.9 0 0 1-2.8-2.5c-.2-.3.2-.4.6-1.2.1-.2 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9 4.5 4.5 0 0 0 .9 2.4 10.2 10.2 0 0 0 3.9 3.4c1.4.6 2 .6 2.7.5.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.4-.2Z"/></svg></span>
+    </div>
+    <div>
+      <h1 id="titulo-hero">Un toque y tu cliente llega a tu reseña.</h1>
+      <p class="bajada">Placas NFC y QR configuradas para negocios presenciales de Juliaca y Puno. Facilitamos el acceso a tus reseñas de Google, tu ubicación, tu WhatsApp o tu Instagram, sin que el cliente tenga que buscarte.</p>
+      <div class="ctas">
+        <a class="btn" href="#contacto"><svg width="18" height="18" aria-hidden="true"><use href="#i-doc"/></svg>Solicitar información</a>
+        <a class="btn btn-wa" data-wa="portada" href="#contacto"><svg width="18" height="18" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+        <a class="btn btn-sec" href="#disenos">Ver diseños</a>
+      </div>
+      <ul class="hechos" aria-label="Características principales">
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-nfc"/></svg>Chip NFC y QR con el mismo enlace</li>
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-escudo"/></svg>Cada placa se prueba antes de entregarse</li>
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-pin"/></svg>Juliaca y Puno</li>
+      </ul>
+      <div class="redes-coloridas" aria-label="Canales digitales compatibles">
+        <span class="mini-red fb"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v4h4v-4h3l1-4h-4V9c0-.7.3-1 1-1Z"/></svg>Facebook</span>
+        <span class="mini-red ig"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.8" r="1.2" fill="currentColor"/></svg>Instagram</span>
+        <span class="mini-red gm"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 12.2c0-.7-.1-1.4-.2-2H12v3.6h5.1a4.4 4.4 0 0 1-1.9 2.8v2.4h3.1c1.8-1.7 2.7-4 2.7-6.8Z"/><path fill="#34a853" d="M12 22c2.5 0 4.7-.8 6.3-2.2l-3.1-2.4c-.9.6-2 1-3.2 1-2.5 0-4.6-1.7-5.4-4H3.4v2.5A9.5 9.5 0 0 0 12 22Z"/><path fill="#fbbc05" d="M6.6 14.4a5.9 5.9 0 0 1 0-4.8V7.1H3.4a9.5 9.5 0 0 0 0 9.8l3.2-2.5Z"/><path fill="#ea4335" d="M12 5.9c1.4 0 2.7.5 3.7 1.5l2.7-2.7C16.7 2.9 14.5 2 12 2a9.5 9.5 0 0 0-8.6 5.1l3.2 2.5c.8-2.2 2.9-3.7 5.4-3.7Z"/></svg>Reseñas</span>
+        <span class="mini-red wa"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>WhatsApp</span>
+      </div>
+    </div>
+    <div class="escena">
+      <div class="ficha-confianza" aria-hidden="true">
+        <span class="sello-confianza estrellas"><svg viewBox="0 0 24 24"><use href="#i-estrella"/></svg>Reseñas fáciles</span>
+        <span class="sello-confianza seguro"><svg viewBox="0 0 24 24"><use href="#i-escudo"/></svg>Enlace seguro</span>
+        <span class="sello-confianza qr"><svg viewBox="0 0 24 24"><use href="#i-qr"/></svg>QR verificado</span>
+      </div>
+      <div class="foto reveal-img"><img src="img/foto-hero.jpg" alt="Diseño conceptual de una placa Tappeame azul con ícono NFC y código QR sobre el mostrador de recepción de un hotel" width="820" height="760" fetchpriority="high"><div class="ondas" aria-hidden="true"><span></span><span></span><span></span></div></div>
+      <div class="ficha-flotante" aria-hidden="true"><span class="punto"><svg width="20" height="20"><use href="#i-telefono"/></svg></span><span>Acercar el celular o escanear el QR abre el mismo enlace</span></div>
+      <p class="credito-img">Diseño conceptual elaborado para fines académicos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Canales compatibles -->
+<div class="canales" aria-labelledby="titulo-canales">
+  <div class="contenedor">
+    <p id="titulo-canales">La placa puede abrir el canal oficial que elija el negocio:</p>
+    <ul>
+      <li><svg width="18" height="18" aria-hidden="true"><use href="#i-estrella"/></svg>Reseñas de Google</li>
+      <li><svg width="18" height="18" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</li>
+      <li><svg width="18" height="18" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</li>
+      <li><svg width="18" height="18" aria-hidden="true"><use href="#i-camara"/></svg>Instagram</li>
+      <li><svg width="18" height="18" aria-hidden="true"><use href="#i-menu-digital"/></svg>Menú digital</li>
+      <li><svg width="18" height="18" aria-hidden="true"><use href="#i-catalogo"/></svg>Catálogo</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 2. SOBRE TAPPEAME ============ -->
+<section class="seccion-hielo" id="empresa" aria-labelledby="titulo-empresa">
+  <div class="contenedor">
+    <div class="grid sobre-grid">
+      <div class="reveal">
+        <h2 id="titulo-empresa">Una sola solución, bien hecha</h2>
+        <p>Tappeame E.I.R.L. es un proyecto de empresa de Juliaca que vende un único producto: una placa de mostrador en acrílico con base de madera, con un chip NFC configurado y un código QR impreso. Ambos accesos llevan al mismo enlace oficial del negocio.</p>
+        <p>No vendemos tarjetas, pegatinas ni suscripciones. Entregamos la placa diseñada, configurada, probada e instalada, para que el dueño del negocio no tenga que programar nada.</p>
+        <div class="mv">
+          <article><h3>Misión</h3><p>Conectar a los negocios presenciales de Juliaca y Puno con sus clientes mediante placas NFC con código QR, personalizadas, verificadas y listas para usar, ofreciendo un servicio local cercano, confiable y honesto.</p></article>
+          <article><h3>Visión</h3><p>Al 2030, ser la empresa de referencia del sur del Perú en soluciones físicas de conexión digital para negocios, reconocida por la calidad verificada de cada placa y por la transparencia de su servicio.</p></article>
+        </div>
+      </div>
+      <aside class="datos reveal" aria-labelledby="titulo-datos">
+        <h3 id="titulo-datos">Datos de la empresa</h3>
+        <dl>
+          <dt>Razón social</dt><dd>TAPPEAME E.I.R.L.</dd>
+          <dt>RUC</dt><dd>20612458371 <span class="etiqueta estimado">Ficticio, uso académico</span></dd>
+          <dt>Forma jurídica</dt><dd>Empresa Individual de Responsabilidad Limitada</dd>
+          <dt>Actividad</dt><dd>Venta de placas NFC configuradas con código QR para negocios presenciales</dd>
+          <dt>Ubicación</dt><dd>Juliaca, provincia de San Román, Puno</dd>
+          <dt>Atención</dt><dd>Juliaca y Puno, presencial y por WhatsApp</dd>
+          <dt>Régimen propuesto</dt><dd>Régimen MYPE Tributario</dd>
+          <dt>Estado</dt><dd>Proyecto en planificación, sin operaciones</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <h3 class="reveal" style="margin-top:3.5rem">Valores</h3>
+    <div class="grid valores" style="margin-top:1rem">
+      <div class="valor reveal"><h3>Honestidad</h3><p>Decimos lo que la placa hace y lo que no hace. No prometemos reseñas ni calificaciones.</p></div>
+      <div class="valor reveal"><h3>Calidad verificada</h3><p>Cada placa se prueba en al menos tres teléfonos antes de entregarse.</p></div>
+      <div class="valor reveal"><h3>Responsabilidad</h3><p>Ningún enlace se modifica sin autorización escrita del negocio.</p></div>
+      <div class="valor reveal"><h3>Innovación accesible</h3><p>Tecnología útil sin complicaciones; explicamos el uso al personal.</p></div>
+      <div class="valor reveal"><h3>Cercanía local</h3><p>Atención presencial y respuesta por WhatsApp desde Juliaca.</p></div>
+      <div class="valor reveal"><h3>Uso responsable</h3><p>Compras por lotes pequeños según pedidos reales y control de mermas.</p></div>
+    </div>
+
+    <div class="objetivos reveal">
+      <div class="tabla-envoltura">
+        <table>
+          <caption>Objetivos del primer año <span class="etiqueta proyeccion">Proyección</span></caption>
+          <thead><tr><th scope="col">Objetivo</th><th scope="col">Meta</th><th scope="col">Indicador</th></tr></thead>
+          <tbody>
+            <tr><td>Formalizar la empresa antes de vender</td><td>E.I.R.L. constituida y RUC activo antes del mes 1</td><td>Constancia de RUC</td></tr>
+            <tr><td>Alcanzar el volumen comercial previsto</td><td>600 placas vendidas en el año 1</td><td>Placas vendidas por mes</td></tr>
+            <tr><td>Superar el punto de equilibrio</td><td>37 placas mensuales desde el mes 3</td><td>Utilidad operativa mensual</td></tr>
+            <tr><td>Garantizar la calidad</td><td>100 % de placas verificadas y defectos menores a 3 %</td><td>Placas aprobadas / entregadas</td></tr>
+            <tr><td>Generar recomendación</td><td>30 % de ventas por clientes recurrentes o referidos</td><td>Ventas por referido / total</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CÓMO FUNCIONA ============ -->
+<section class="seccion-oscura" id="como-funciona" aria-labelledby="titulo-funciona">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <h2 id="titulo-funciona">Cómo puedes usar tu placa Tappeame</h2>
+      <p>El chip NFC no tiene batería: se activa con el celular a pocos centímetros y abre el enlace en el navegador, sin instalar aplicaciones. El QR es el respaldo para teléfonos sin NFC.</p>
+    </div>
+    <ol class="grid flujo" style="padding:0;margin:0">
+      <li class="reveal"><div class="icono-grande"><svg width="28" height="28" aria-hidden="true"><use href="#i-telefono"/></svg></div><h3>Acerca el celular o escanea</h3><p>El cliente toca la placa con su teléfono o apunta la cámara al código QR.</p></li>
+      <li class="reveal"><div class="icono-grande"><svg width="28" height="28" aria-hidden="true"><use href="#i-nfc"/></svg></div><h3>Se abre el enlace oficial</h3><p>El chip o el QR entregan la misma dirección web verificada para tu negocio.</p></li>
+      <li class="reveal"><div class="icono-grande"><svg width="28" height="28" aria-hidden="true"><use href="#i-estrella"/></svg></div><h3>Llega a tu canal</h3><p>Tu ficha de reseñas, tu ubicación, tu WhatsApp, tu Instagram, tu menú o tu catálogo.</p></li>
+    </ol>
+    <div class="grid comparacion">
+      <div class="comp reveal"><h3><svg width="24" height="24" aria-hidden="true"><use href="#i-nfc"/></svg>Acceso NFC</h3><ul><li>Acercar el celular a la placa.</li><li>Apertura en alrededor de un segundo.</li><li>Requiere teléfono con NFC activado.</li><li>El chip se bloquea tras la conformidad para evitar cambios.</li></ul></div>
+      <div class="comp reveal"><h3><svg width="24" height="24" aria-hidden="true"><use href="#i-qr"/></svg>Acceso QR</h3><ul><li>Abrir la cámara y enfocar el código.</li><li>Funciona con cualquier teléfono con cámara.</li><li>Depende del enfoque y la iluminación.</li><li>Se imprime bajo el acrílico para dificultar QR falsos superpuestos.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. PRODUCTO ============ -->
+<section id="producto" aria-labelledby="titulo-producto">
+  <div class="contenedor grid producto-grid">
+    <div class="foto reveal-img"><img loading="lazy" decoding="async" src="img/foto-producto.jpg" alt="Diseño conceptual de una placa Tappeame en tonos terracota y verde con ícono NFC y código QR, sobre la caja de un restaurante" width="820" height="760" loading="lazy"></div>
+    <div class="reveal">
+      <h2 id="titulo-producto">La placa</h2>
+      <p>Una placa de mostrador personalizada con el nombre, el logotipo y los colores de tu negocio. Se coloca en la caja, la recepción o la mesa, donde el cliente la ve al momento de pagar o salir.</p>
+      <dl class="especs">
+        <div><dt>Material</dt><dd>Acrílico de 3 a 5 mm con impresión UV</dd></div>
+        <div><dt>Soporte</dt><dd>Base de madera para mostrador</dd></div>
+        <div><dt>Formato referencial</dt><dd>15 × 15 cm</dd></div>
+        <div><dt>Chip</dt><dd>NFC NTAG213, 13.56 MHz, sin batería</dd></div>
+        <div><dt>Código QR</dt><dd>Estático, con la misma URL del chip</dd></div>
+        <div><dt>Garantía propuesta</dt><dd>12 meses por defectos de lectura o impresión</dd></div>
+      </dl>
+      <div class="recuadro"><p><strong>Sobre la duración.</strong> El QR estático no vence y el chip conserva la información mientras no se dañe. La placa funciona mientras el enlace del negocio siga activo; por eso se verifica antes de cada entrega y se ofrece una reprogramación gratuita durante la garantía.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. DISEÑOS POR TIPO DE NEGOCIO ============ -->
+<section class="seccion-hielo" id="disenos" aria-labelledby="titulo-disenos">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <h2 id="titulo-disenos">Diseños por tipo de negocio</h2>
+      <p>Cada placa adapta colores, tipografía y mensaje al rubro. En una entrega real, el nombre de la muestra se reemplaza por la marca del negocio.</p>
+    </div>
+    <div class="pestanas reveal" role="tablist" aria-label="Tipo de negocio" id="pestanas"></div>
+    <div id="paneles"></div>
+    <p class="nota" style="margin-top:1.2rem">Diseños conceptuales elaborados para fines académicos. Los códigos QR de las imágenes son ilustrativos.</p>
+  </div>
+</section>
+
+<!-- ============ 6. BENEFICIOS ============ -->
+<section id="beneficios" aria-labelledby="titulo-beneficios">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <h2 id="titulo-beneficios">Lo que gana tu negocio</h2>
+      <p>Una solución práctica para conectar negocios y clientes. La opinión de cada consumidor sigue siendo libre: la placa solo elimina los pasos innecesarios.</p>
+    </div>
+    <div class="grid beneficios">
+      <article class="beneficio reveal"><div class="ico"><svg width="24" height="24" aria-hidden="true"><use href="#i-estrella"/></svg></div><h3>Reseñas sin búsquedas</h3><p>El cliente llega a tu ficha en uno o dos segundos, sin escribir tu nombre en Google.</p></article>
+      <article class="beneficio reveal"><div class="ico"><svg width="24" height="24" aria-hidden="true"><use href="#i-escudo"/></svg></div><h3>Enlace verificado</h3><p>Confirmamos tu ficha oficial para que las opiniones no lleguen a perfiles duplicados.</p></article>
+      <article class="beneficio reveal"><div class="ico"><svg width="24" height="24" aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Contacto sin errores</h3><p>El WhatsApp oficial se abre sin dictar ni digitar números.</p></article>
+      <article class="beneficio reveal"><div class="ico"><svg width="24" height="24" aria-hidden="true"><use href="#i-tienda"/></svg></div><h3>Imagen profesional</h3><p>Acrílico durable con tu marca, en lugar de carteles de papel que se deterioran.</p></article>
+      <article class="beneficio reveal"><div class="ico"><svg width="24" height="24" aria-hidden="true"><use href="#i-pin"/></svg></div><h3>Soporte local</h3><p>Instalación en tu local y explicación al personal, en Juliaca y Puno.</p></article>
+      <article class="beneficio reveal"><div class="ico"><svg width="24" height="24" aria-hidden="true"><use href="#i-moneda"/></svg></div><h3>Sin pagos mensuales</h3><p>Pago único por placa. No hay suscripciones ni aplicaciones que mantener.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. PROCESO DE CONFIGURACIÓN ============ -->
+<section class="seccion-hielo" id="proceso" aria-labelledby="titulo-proceso">
+  <div class="contenedor grid proceso-grid">
+    <div class="pegajoso reveal">
+      <h2 id="titulo-proceso">De tu enlace a la placa instalada</h2>
+      <p>Siete pasos, cada uno con su propio control antes de pasar al siguiente. El plazo propuesto es de 5 a 7 días hábiles desde la aprobación del diseño.</p>
+      <a class="btn btn-sec" href="#contacto">Consultar por mi negocio</a>
+    </div>
+    <ol class="linea" id="linea"></ol>
+  </div>
+</section>
+
+<!-- ============ 8. PÚBLICO OBJETIVO ============ -->
+<section id="publico" aria-labelledby="titulo-publico">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <h2 id="titulo-publico">Para quién es</h2>
+      <p>Propietarios y administradores de negocios con atención presencial en Juliaca y Puno que quieren facilitar reseñas, ubicación o contacto, y prefieren un proveedor que pueda visitarlos.</p>
+    </div>
+    <div class="grid segmentos" id="segmentos"></div>
+    <div class="embudo">
+      <div class="reveal">
+        <h3>Tamaño de mercado estimado</h3>
+        <p>Al 30 de junio de 2026, el INEI registró 88,850 empresas activas en Puno, con la tasa de altas más alta del país (3.6 %), junto con Cajamarca. Los demás niveles son estimaciones del proyecto y deben validarse con una encuesta.</p>
+        <p class="nota">Fuente: INEI (2026), Demografía empresarial en el Perú, II trimestre de 2026. Supuestos: 50 % en San Román y Puno; 40 % con atención presencial; 20 % con disposición a pagar.</p>
+      </div>
+      <div class="barras" id="barras" role="img" aria-label="Embudo de mercado: universo 88,850 empresas en Puno (dato real); mercado potencial 44,425; disponible 17,770; efectivo 3,554; objetivo del año 1, 400 negocios (estimados)">
+        <div class="barra"><span>Universo (real)</span><div class="pista"><div class="relleno" style="width:100%">88,850</div></div></div>
+        <div class="barra"><span>Potencial</span><div class="pista"><div class="relleno" style="width:50%">44,425</div></div></div>
+        <div class="barra"><span>Disponible</span><div class="pista"><div class="relleno" style="width:20%">17,770</div></div></div>
+        <div class="barra"><span>Efectivo</span><div class="pista"><div class="relleno" style="width:8%">3,554</div></div></div>
+        <div class="barra"><span>Objetivo año 1</span><div class="pista"><div class="relleno" style="width:4.5%;min-width:3.4rem">400</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. PRECIOS REFERENCIALES ============ -->
+<section class="seccion-hielo" id="precios" aria-labelledby="titulo-precios">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <h2 id="titulo-precios">Precio para tu negocio</h2>
+      <p>Una solución lista para mostrar tus canales digitales en el punto de atención. El precio que ve el cliente es el valor de venta referencial por placa.</p>
+    </div>
+    <div class="grid precios">
+      <article class="precio destacado reveal">
+        <span class="etiqueta">Precio de venta referencial</span>
+        <h3 style="margin-top:.8rem">Placa Tappeame instalada</h3>
+        <p class="monto">S/ 99.00 <small>por placa</small></p>
+        <ul><li>Diseño personalizado para tu negocio</li><li>Chip NFC configurado</li><li>Código QR verificado</li><li>Prueba e instalación</li><li>Garantía propuesta de 12 meses</li></ul>
+        <a class="btn btn-claro" href="#pedir"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Hacer pedido en línea</a>
+        <a class="btn btn-claro" data-wa="precios" href="#contacto" style="margin-top:.5rem"><svg width="18" height="18" aria-hidden="true"><use href="#i-wa"/></svg>Consultar disponibilidad</a>
+      </article>
+      <article class="precio reveal">
+        <span class="etiqueta">Para varios puntos</span>
+        <h3 style="margin-top:.8rem">Pedido de varias placas</h3>
+        <p class="monto" style="font-size:1.6rem">Cotización</p>
+        <p>Escríbenos cuántas placas necesitas y para qué tipo de negocio. Prepararemos una propuesta personalizada según la cantidad y la instalación.</p>
+        <a class="btn btn-secundario" data-wa="precios-multiple" href="#contacto">Solicitar cotización</a>
+      </article>
+      <article class="precio reveal">
+        <span class="etiqueta">Qué recibes</span>
+        <h3 style="margin-top:.8rem">Un acceso simple</h3>
+        <p class="monto" style="font-size:1.6rem">Un solo pago</p>
+        <p>La placa dirige a la reseña, ubicación, WhatsApp, Instagram u otro enlace que el negocio elija. No se muestran costos internos ni suscripciones en esta propuesta.</p>
+        <a class="btn btn-secundario" href="#como-funciona">Ver la solución en acción</a>
+      </article>
+    </div>
+    <div class="simulador reveal" aria-labelledby="titulo-simulador">
+      <div><h3 id="titulo-simulador">Calcula tu total referencial</h3><p>Indica cuántas placas deseas instalar. El cálculo usa el precio de venta referencial de S/ 99 por placa.</p></div>
+      <div class="control-cantidad"><button type="button" id="menos" aria-label="Disminuir cantidad">−</button><label for="cantidad">Cantidad de placas</label><input id="cantidad" type="number" min="1" max="50" value="1" inputmode="numeric"><button type="button" id="mas" aria-label="Aumentar cantidad">+</button></div>
+      <dl class="resultado-sim"><div><dt>Precio por placa</dt><dd>S/ 99.00</dd></div><div><dt>Total referencial</dt><dd id="sim-total">S/ 99.00</dd></div></dl>
+    </div>
+    <p class="cliente-nota"><strong>Nota:</strong> precio referencial del proyecto académico. No constituye una oferta comercial vigente; antes de operar se confirmarán materiales, instalación, impuestos y disponibilidad.</p>
+  </div>
+</section>
+
+<!-- ============ TIENDA CON CARRITO ============ -->
+<section id="pedir" aria-labelledby="titulo-pedir">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <h2 id="titulo-pedir">Tienda Tappeame</h2>
+      <p>Elige el color de tu placa, cuántas necesitas y qué abrirá al acercar el celular. Agrégalas al carrito, completa tus datos y recibe al instante tu código de pedido.</p>
+    </div>
+    <div class="cr-tienda">
+      <div>
+        <h3 class="tp-sub">1. Elige tus placas</h3>
+        <div id="cr-catalogo" class="cr-catalogo" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="cr-caja" aria-labelledby="titulo-cr-resumen">
+          <h3 id="titulo-cr-resumen"><svg width="22" height="22" aria-hidden="true"><use href="#i-carrito"/></svg>Tu carrito</h3>
+          <div id="cr-resumen" aria-live="polite"></div>
+        </div>
+        <form class="formulario" id="tp-form" novalidate aria-labelledby="titulo-tp-form">
+        <h3 id="titulo-tp-form">2. Tus datos para el pedido</h3>
+        <p class="nota">Los campos con <span class="req" aria-hidden="true">*</span> son obligatorios. Usamos tu documento solo para emitir el comprobante y para que consultes tu pedido.</p>
+        <div class="resumen-errores" id="tp-errores" tabindex="-1" role="alert"></div>
+        <div class="campo"><label for="p-nombre">Nombre o razón social <span class="req" aria-hidden="true">*</span></label><input id="p-nombre" autocomplete="organization" maxlength="120" aria-describedby="ep-nombre"><span class="error-campo" id="ep-nombre"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+        <div class="fila">
+          <div class="campo"><label for="p-tipo">Tipo de negocio <span class="req" aria-hidden="true">*</span></label>
+            <select id="p-tipo" aria-describedby="ep-tipo"><option value="">Selecciona</option><option>Restaurantes y cafeterías</option><option>Hoteles y hospedajes</option><option>Barberías y salones</option><option>Tiendas y servicios</option><option>Clínicas y gimnasios</option><option>Otro negocio presencial</option></select>
+            <span class="error-campo" id="ep-tipo"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+          <div class="campo"><label for="p-ciudad">Ciudad</label><select id="p-ciudad"><option>Juliaca</option><option>Puno</option></select></div>
+        </div>
+        <div class="fila">
+          <div class="campo"><label for="p-tipodoc">Documento <span class="req" aria-hidden="true">*</span></label><select id="p-tipodoc"><option>DNI</option><option>RUC</option></select></div>
+          <div class="campo"><label for="p-doc">Número <span class="req" aria-hidden="true">*</span></label><input id="p-doc" inputmode="numeric" maxlength="8" autocomplete="off" aria-describedby="a-doc ep-doc"><span class="ayuda" id="a-doc">8 dígitos.</span><span class="error-campo" id="ep-doc"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+        </div>
+        <div class="fila">
+          <div class="campo"><label for="p-cel">Celular <span class="req" aria-hidden="true">*</span></label><input id="p-cel" type="tel" inputmode="tel" autocomplete="tel" maxlength="11" aria-describedby="ep-cel"><span class="error-campo" id="ep-cel"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+          <div class="campo"><label for="p-correo">Correo <span class="req" aria-hidden="true">*</span></label><input id="p-correo" type="email" autocomplete="email" maxlength="120" aria-describedby="ep-correo"><span class="error-campo" id="ep-correo"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+        </div>
+        <div class="campo"><label for="p-obs">Observaciones <span class="nota">(opcional)</span></label><textarea id="p-obs" maxlength="500" aria-describedby="a-obs"></textarea><span class="ayuda" id="a-obs">Colores, logotipo, fecha deseada, número de mesas… <span id="p-contador">0</span>/500</span></div>
+        <div class="tp-trampa" aria-hidden="true"><label for="p-web">No llenar</label><input id="p-web" tabindex="-1" autocomplete="off"></div>
+        <div class="campo"><div class="check"><input type="checkbox" id="p-consent" aria-describedby="ep-consent"><label for="p-consent" style="font-weight:400;margin:0">Acepto la <button type="button" class="enlace-inline" data-abrir="dlg-privacidad" style="background:none;border:0;padding:0;font:inherit;color:var(--signal-ink);text-decoration:underline;cursor:pointer">Política de Privacidad</button> y autorizo el uso de mis datos para gestionar este pedido. <span class="req" aria-hidden="true">*</span></label></div><span class="error-campo" id="ep-consent"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+        <button class="btn" type="submit" id="tp-enviar" style="width:100%"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Confirmar pedido</button>
+      </form>
+        <div class="formulario tp-ok" id="tp-ok" hidden tabindex="-1" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEGUIMIENTO DEL PEDIDO ============ -->
+<section class="seccion-hielo" id="seguimiento" aria-labelledby="titulo-seguimiento">
+  <div class="contenedor grid tp-seguimiento">
+    <div class="reveal">
+      <h2 id="titulo-seguimiento">Consulta tu pedido</h2>
+      <p>Escribe el código que recibiste al confirmar tu compra (por ejemplo TPM-261127-0001) y el DNI o RUC con el que hiciste el pedido.</p>
+      <form id="form-seguimiento" class="tp-form-seg" novalidate>
+        <div class="campo"><label for="s-codigo">Código del pedido</label><input id="s-codigo" autocomplete="off" maxlength="20" style="text-transform:uppercase"></div>
+        <div class="campo"><label for="s-doc">DNI o RUC</label><input id="s-doc" inputmode="numeric" maxlength="11" autocomplete="off"></div>
+        <button class="btn" type="submit">Consultar estado</button>
+      </form>
+    </div>
+    <div id="s-resultado" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 10. GALERÍA ============ -->
+<section id="galeria" aria-labelledby="titulo-galeria">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <h2 id="titulo-galeria">Galería de diseños</h2>
+      <p>Propuestas para distintos rubros. Las cuatro primeras son imágenes de diseño conceptual; las demás son ilustraciones vectoriales creadas para este sitio.</p>
+    </div>
+    <div class="grid galeria" id="galeria-grid"></div>
+  </div>
+</section>
+
+<!-- ============ 11. PREGUNTAS FRECUENTES ============ -->
+<section class="seccion-hielo" id="faq" aria-labelledby="titulo-faq">
+  <div class="contenedor grid faq-grid">
+    <div class="reveal">
+      <h2 id="titulo-faq">Preguntas frecuentes</h2>
+      <p>Si tu duda no está aquí, escríbenos. Respondemos consultas académicas sobre el proyecto.</p>
+      <a class="btn btn-wa" data-wa="faq" href="#contacto"><svg width="18" height="18" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a>
+    </div>
+    <div class="faq reveal" id="faq-lista"></div>
+  </div>
+</section>
+
+<!-- ============ 12. CONTACTO ============ -->
+<section class="seccion-oscura" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="contenedor grid contacto-grid">
+    <div class="reveal">
+      <h2 id="titulo-contacto">Hablemos de tu negocio</h2>
+      <p style="color:#C2D1EC">Usa este formulario para consultas generales. Para pedir placas, usa la sección <a href="#pedir" style="color:#C9DAF8">Haz tu pedido</a>.</p>
+      <div class="canal-contacto"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg></span><div><strong>WhatsApp</strong><span id="txt-wa">Abrir conversación desde el botón de WhatsApp</span></div></div>
+      <div class="canal-contacto"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>Correo</strong><span id="txt-correo">contacto@tapreviewjuliaca.pe</span></div></div>
+      <div class="canal-contacto"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Ubicación</strong><span>Jr. San Martín N.° 245, 2.° piso, Juliaca, provincia de San Román, Puno</span></div></div>
+      <div class="canal-contacto"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#i-reloj"/></svg></span><div><strong>Horario propuesto</strong><span>Lunes a sábado, de 9:00 a 19:00</span></div></div>
+      <p style="margin-top:1.6rem"><a class="btn btn-wa" data-wa="contacto" href="#contacto"><svg width="18" height="18" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a></p>
+    </div>
+
+    <form class="formulario reveal" id="formulario" novalidate aria-labelledby="titulo-form">
+      <h3 id="titulo-form">Solicitar información</h3>
+      <p class="nota">Los campos con <span class="req" aria-hidden="true">*</span> son obligatorios. No pedimos DNI, contraseñas ni datos bancarios.</p>
+      <div class="resumen-errores" id="resumen-errores" tabindex="-1" role="alert"></div>
+      <div class="fila">
+        <div class="campo"><label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span><span class="visualmente-oculto">(obligatorio)</span></label><input id="f-nombre" name="nombre" autocomplete="name" required maxlength="80" aria-describedby="e-nombre"><span class="error-campo" id="e-nombre"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+        <div class="campo"><label for="f-tipo">Tipo de negocio <span class="req" aria-hidden="true">*</span><span class="visualmente-oculto">(obligatorio)</span></label>
+          <select id="f-tipo" name="tipo" required aria-describedby="e-tipo"><option value="">Selecciona una opción</option><option>Restaurante o cafetería</option><option>Hotel u hospedaje</option><option>Barbería o salón</option><option>Gimnasio</option><option>Tienda o comercio</option><option>Clínica o consultorio</option><option>Otro negocio presencial</option></select>
+          <span class="error-campo" id="e-tipo"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+      </div>
+      <div class="fila">
+        <div class="campo"><label for="f-wa">WhatsApp <span class="nota">(opcional)</span></label><input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" aria-describedby="a-wa e-wa"><span class="ayuda" id="a-wa">9 dígitos, por ejemplo 9XXXXXXXX.</span><span class="error-campo" id="e-wa"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+        <div class="campo"><label for="f-correo">Correo <span class="nota">(opcional)</span></label><input id="f-correo" name="correo" type="email" autocomplete="email" maxlength="100" aria-describedby="a-correo e-correo"><span class="ayuda" id="a-correo">Indica WhatsApp o correo para responderte.</span><span class="error-campo" id="e-correo"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+      </div>
+      <div class="campo"><label for="f-consulta">Consulta <span class="req" aria-hidden="true">*</span><span class="visualmente-oculto">(obligatorio)</span></label><textarea id="f-consulta" name="consulta" required maxlength="600" aria-describedby="a-consulta e-consulta"></textarea><span class="ayuda" id="a-consulta">Máximo 600 caracteres. <span id="contador">0</span>/600</span><span class="error-campo" id="e-consulta"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+      <div class="campo"><div class="check"><input type="checkbox" id="f-consent" name="consentimiento" required aria-describedby="e-consent"><label for="f-consent" style="font-weight:400;margin:0">He leído y acepto la <button type="button" class="enlace-inline" data-abrir="dlg-privacidad" style="background:none;border:0;padding:0;font:inherit;color:var(--signal-ink);text-decoration:underline;cursor:pointer">Política de Privacidad</button> y autorizo el uso de mis datos únicamente para responder a mi solicitud. <span class="req" aria-hidden="true">*</span></label></div><span class="error-campo" id="e-consent"><svg width="16" height="16" aria-hidden="true"><use href="#i-alerta"/></svg><span></span></span></div>
+      <button class="btn" type="submit" style="width:100%"><svg width="18" height="18" aria-hidden="true"><use href="#i-doc"/></svg>Enviar solicitud</button>
+      <div class="confirmacion" id="confirmacion" role="status" tabindex="-1"></div>
+      <p class="nota" style="margin-top:.9rem">Prototipo académico: el formulario valida los datos en tu navegador y no los envía ni almacena en ningún servidor.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ COMPROMISO ODS Y SEGURIDAD ============ -->
+<section class="seccion-hielo" id="impacto" aria-labelledby="titulo-impacto">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <p class="eyebrow">Compromiso de Tappeame</p>
+      <h2 id="titulo-impacto">Innovación con propósito y confianza</h2>
+      <p>Para nuestros clientes, cada placa debe ser clara, útil y responsable. Por eso explicamos cómo el proyecto se relaciona con los Objetivos de Desarrollo Sostenible y cómo protegemos la información en este prototipo.</p>
+    </div>
+    <div class="impacto-grid">
+      <article class="impacto-card ods reveal">
+        <svg class="logo-impacto" viewBox="0 0 80 80" role="img" aria-label="Logotipo ilustrativo de los Objetivos de Desarrollo Sostenible"><circle cx="40" cy="40" r="36" fill="#173f7a"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="40" cy="40" r="28"/><path d="M40 12v56M12 40h56M20 20l40 40M60 20 20 60"/></g><text x="40" y="44" text-anchor="middle" fill="#fff" font-size="12" font-family="Arial" font-weight="700">ODS</text><text x="40" y="56" text-anchor="middle" fill="#fff" font-size="8" font-family="Arial">2030</text></svg>
+        <h3>🌎 Aporte a los ODS</h3>
+        <p>Tappeame facilita que las MYPE tengan presencia digital y que sus clientes encuentren información útil con un toque.</p>
+        <ul><li><strong>ODS 8:</strong> apoya la actividad y visibilidad de negocios locales.</li><li><strong>ODS 9:</strong> acerca una solución tecnológica sencilla.</li><li><strong>ODS 12:</strong> propone una placa durable y de uso prolongado.</li><li><strong>ODS 17:</strong> conecta negocios, clientes y aliados.</li></ul>
+        <div class="ods-etiquetas"><span>8 Trabajo decente</span><span>9 Innovación</span><span>12 Consumo responsable</span><span>17 Alianzas</span></div>
+      </article>
+      <article class="impacto-card seguridad reveal">
+        <svg class="logo-impacto" viewBox="0 0 80 80" role="img" aria-label="Logotipo ilustrativo de seguridad y protección de datos"><path d="M40 5 68 15v23c0 18-11.5 30-28 37C23.5 68 12 56 12 38V15L40 5Z" fill="#00a896"/><path d="M40 12 61 20v18c0 14-8 24-21 30-13-6-21-16-21-30V20l21-8Z" fill="#fff" opacity=".95"/><rect x="28" y="35" width="24" height="18" rx="3" fill="#173f7a"/><path d="M33 35v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#173f7a" stroke-width="4"/><circle cx="40" cy="43" r="2.5" fill="#fff"/></svg>
+        <h3>🔒 Política de seguridad</h3>
+        <p>La confianza del cliente es parte del producto. Este sitio académico aplica medidas sencillas y transparentes.</p>
+        <ul><li>Nunca pedimos contraseñas ni datos bancarios. El DNI o RUC solo se solicita en los pedidos, para el comprobante y el seguimiento.</li><li>Los pedidos viajan cifrados (HTTPS) a una base de datos con acceso restringido por roles.</li><li>No usamos analítica, publicidad ni rastreadores.</li><li>Los enlaces a WhatsApp se abren directamente en la plataforma del proveedor.</li><li>El panel administrativo exige usuario y contraseña; cada cambio queda registrado en un historial.</li></ul>
+        <button type="button" class="btn btn-secundario" data-abrir="dlg-seguridad">Leer política de seguridad</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 a 18. CENTRO LEGAL ============ -->
+<section id="legal" aria-labelledby="titulo-legal">
+  <div class="contenedor">
+    <div class="cabeza-seccion reveal">
+      <h2 id="titulo-legal">Información legal</h2>
+      <p>Políticas del sitio académico. Cada documento se abre en una ventana que puedes cerrar con la tecla Esc.</p>
+    </div>
+    <div class="grid legal-grid">
+      <button type="button" class="legal-card reveal" data-abrir="dlg-aviso"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-alerta"/></svg>Aviso académico</strong><span>Naturaleza del proyecto y alcance del sitio.</span></button>
+      <button type="button" class="legal-card reveal" data-abrir="dlg-privacidad"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-candado"/></svg>Política de privacidad</strong><span>Qué datos se piden y cómo se tratan.</span></button>
+      <button type="button" class="legal-card reveal" data-abrir="dlg-seguridad"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-escudo"/></svg>Política de seguridad</strong><span>Medidas de protección y uso responsable.</span></button>
+      <button type="button" class="legal-card reveal" data-abrir="dlg-consentimiento"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg>Consentimiento de formularios</strong><span>Cómo y para qué autorizas el uso de tus datos.</span></button>
+      <button type="button" class="legal-card reveal" data-abrir="dlg-terminos"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg>Términos y condiciones</strong><span>Uso correcto del sitio y limitaciones.</span></button>
+      <button type="button" class="legal-card reveal" data-abrir="dlg-cookies"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-galleta"/></svg>Política de cookies</strong><span>Este sitio no usa cookies no esenciales.</span></button>
+      <button type="button" class="legal-card reveal" data-abrir="dlg-reembolsos"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-moneda"/></svg>Política de reembolsos</strong><span>El sitio no procesa pagos.</span></button>
+      <button type="button" class="legal-card reveal" data-abrir="dlg-creditos"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-camara"/></svg>Imágenes y marcas</strong><span>Origen de las imágenes y marcas de terceros.</span></button>
+      <button type="button" class="legal-card reveal" data-abrir="dlg-accesibilidad"><strong><svg width="20" height="20" aria-hidden="true"><use href="#i-gente"/></svg>Accesibilidad</strong><span>Funciones incluidas y comprobación en vivo.</span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ PIE DE PÁGINA ============ -->
+<footer class="pie">
+  <div class="contenedor">
+    <div class="cols">
+      <div>
+        <span class="logo-pie"><img src="img/logo-tappeame.png" alt="Logotipo de Tappeame E.I.R.L." width="140" height="37" loading="lazy"></span>
+        <p>TAPPEAME E.I.R.L. · Jr. San Martín N.° 245, 2.° piso, Juliaca, San Román, Puno. Placas NFC y QR configuradas para negocios presenciales de Juliaca y Puno.</p>
+      </div>
+      <nav aria-labelledby="pie-nav"><h2 id="pie-nav">Secciones</h2><ul><li><a href="#empresa">Sobre Tappeame</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#proceso">Proceso de configuración</a></li><li><a href="#publico">Público objetivo</a></li><li><a href="#precios">Precios para tu negocio</a></li><li><a href="#pedir">Hacer un pedido</a></li><li><a href="#seguimiento">Consultar mi pedido</a></li><li><a href="#gerencia" rel="nofollow">Acceso de gerencia</a></li><li><a href="#impacto">ODS y seguridad</a></li><li><a href="#galeria">Galería</a></li></ul></nav>
+      <div><h2>Legal</h2><ul>
+        <li><button type="button" class="enlace-boton" data-abrir="dlg-privacidad">Política de privacidad</button></li>
+        <li><button type="button" class="enlace-boton" data-abrir="dlg-seguridad">Política de seguridad</button></li>
+        <li><button type="button" class="enlace-boton" data-abrir="dlg-terminos">Términos y condiciones</button></li>
+        <li><button type="button" class="enlace-boton" data-abrir="dlg-cookies">Política de cookies</button></li>
+        <li><button type="button" class="enlace-boton" data-abrir="dlg-reembolsos">Política de reembolsos</button></li>
+        <li><button type="button" class="enlace-boton" data-abrir="dlg-consentimiento">Consentimiento de formularios</button></li>
+        <li><button type="button" class="enlace-boton" id="abrir-pref">Preferencias de cookies</button></li>
+      </ul></div>
+    </div>
+    <div class="institucional-final" aria-label="Identidad institucional del proyecto">
+      <img loading="lazy" decoding="async" class="logo-una" src="img/logo-una-mini.png" alt="Logo de la Universidad Nacional del Altiplano">
+      <img loading="lazy" decoding="async" class="logo-fie" src="img/logo-fie.png" alt="Logo de la Facultad de Ingeniería Económica">
+      <img loading="lazy" decoding="async" class="logo-sineace" src="img/logo-sineace.png" alt="Logo de SINEACE, acreditación nacional">
+      <div class="datos"><strong>Jossep Sleyther Accarapi Quispe</strong><span>Curso: Informática Empresarial</span><span>Docente: Escobar Mamani, Fortunato</span><span>Facultad de Ingeniería Económica · UNA Puno</span><span>Acreditación nacional: SINEACE</span></div>
+    </div>
+    <div class="aviso-pie" role="note"><p><strong>AVISO ACADÉMICO:</strong> Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</p></div>
+    <div class="legal-mini"><span>© <span id="anio">2026</span> Proyecto académico · Universidad Nacional del Altiplano – Puno · Curso de Informática Empresarial</span><span>Google, Google Maps, WhatsApp e Instagram son marcas de sus respectivos titulares. No existe alianza con ellos.</span></div>
+  </div>
+</footer>
+
+<!-- Carrito lateral -->
+<div class="cr-capa">
+<div class="cr-fondo" id="cr-fondo"></div>
+<aside class="cr-panel" id="cr-panel" aria-hidden="true" aria-labelledby="titulo-cr-panel">
+  <div class="cr-panel-cab">
+    <h2 id="titulo-cr-panel"><svg width="24" height="24" aria-hidden="true"><use href="#i-carrito"/></svg>Tu carrito</h2>
+    <button type="button" class="icon-btn" id="cr-cerrar" aria-label="Cerrar carrito"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </div>
+  <div class="cr-panel-cuerpo" id="cr-panel-lista"></div>
+  <div class="cr-panel-pie" id="cr-panel-pie" hidden>
+    <button type="button" class="btn" id="cr-ir-pagar"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Finalizar pedido</button>
+    <button type="button" class="btn btn-sec" id="cr-seguir">Seguir comprando</button>
+  </div>
+</aside>
+<div class="cr-toast" id="cr-toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- Botones flotantes -->
+<a class="wa-flotante" data-wa="flotante" href="#contacto" aria-label="Escribir por WhatsApp"><svg width="30" height="30" aria-hidden="true"><use href="#i-wa"/></svg><span class="globo" aria-hidden="true">¿Consultas? Escríbenos</span></a>
+<button type="button" class="icon-btn arriba" id="arriba" aria-label="Volver arriba"><svg width="22" height="22" aria-hidden="true"><use href="#i-arriba"/></svg></button>
+
+<!-- Banner de cookies -->
+<div class="banner-cookies" id="banner-cookies" role="region" aria-labelledby="titulo-cookies" hidden>
+  <h2 id="titulo-cookies">Sin rastreo en este sitio</h2>
+  <p>No usamos cookies analíticas ni publicitarias. Solo podemos recordar tu elección y tu preferencia de contraste en este navegador, si lo permites.</p>
+  <div class="botones">
+    <button type="button" class="btn btn-chico" id="ck-aceptar">Permitir preferencias</button>
+    <button type="button" class="btn btn-sec btn-chico" id="ck-rechazar">Solo necesarias</button>
+    <button type="button" class="btn btn-sec btn-chico" id="ck-config">Configurar</button>
+  </div>
+</div>
+
+<section class="asistente" id="asistente" hidden aria-label="Asistente IA de TapReview">
+  <div class="asistente-cab"><svg width="25" height="25" aria-hidden="true"><use href="#i-chat"/></svg><strong>Asistente IA · TapReview</strong><button type="button" id="cerrar-asistente" aria-label="Cerrar asistente">×</button></div>
+  <div class="asistente-cuerpo" id="asistente-mensajes" aria-live="polite"><p class="asistente-msg bot">Hola. Soy el asistente del proyecto académico TapReview. Puedo responder sobre el producto, precio, costos, proceso, misión, FODA, seguridad, ODS y evaluación financiera.</p></div>
+  <div class="asistente-sugerencias"><button type="button" data-pregunta="¿Qué vende TapReview?">Producto</button><button type="button" data-pregunta="¿Cuál es el precio y la rentabilidad?">Precio</button><button type="button" data-pregunta="¿Qué son el VAN y la TIR?">VAN y TIR</button><button type="button" data-pregunta="¿Cómo se relaciona con los ODS?">ODS</button></div>
+  <form class="asistente-entrada" id="form-asistente"><input id="entrada-asistente" autocomplete="off" placeholder="Escribe tu pregunta..." aria-label="Pregunta para el asistente"><button type="submit">Enviar</button></form>
+</section>
+<button type="button" class="asistente-launch" id="abrir-asistente" aria-label="Abrir asistente IA" title="Abrir asistente IA"><svg width="25" height="25" aria-hidden="true"><use href="#i-chat"/></svg></button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ======================= VENTANAS MODALES ======================= -->
+<dialog id="dlg-galeria" class="dlg-galeria" aria-labelledby="gal-titulo">
+  <div class="galeria-modal">
+    <div class="media" id="gal-media"></div>
+    <div class="info">
+      <div style="display:flex;justify-content:space-between;gap:1rem;align-items:flex-start"><h2 id="gal-titulo" style="font-size:var(--step-2)"></h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar galería"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+      <p id="gal-desc"></p>
+      <p id="gal-beneficio"></p>
+      <p class="nota" id="gal-fuente"></p>
+      <div class="nav-gal"><button type="button" class="btn btn-sec btn-chico" id="gal-prev">Anterior</button><button type="button" class="btn btn-sec btn-chico" id="gal-next">Siguiente</button></div>
+      <p class="nota" style="margin-top:.8rem">Usa las flechas del teclado para cambiar de diseño.</p>
+    </div>
+  </div>
+</dialog>
+
+
+<dialog id="dlg-aviso" aria-labelledby="t-aviso">
+  <div class="dlg-cabeza"><h2 id="t-aviso">Aviso académico</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="aviso-pie"><p><strong>AVISO ACADÉMICO:</strong> Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</p></div>
+    <p>Este sitio es un prototipo elaborado para el curso de Informática Empresarial de la Escuela Profesional de Ingeniería Económica de la Universidad Nacional del Altiplano – Puno. Su contenido proviene del informe empresarial del proyecto.</p>
+    <ul><li>Las cifras financieras son proyecciones de planificación.</li><li>Los datos financieros y comerciales se presentan con fines académicos.</li><li>No existen clientes, ventas, reseñas ni convenios.</li><li>Las imágenes son diseños conceptuales.</li></ul>
+  </div>
+</dialog>
+
+<dialog id="dlg-seguridad" aria-labelledby="t-seg">
+  <div class="dlg-cabeza"><h2 id="t-seg">Política de seguridad</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="aviso-pie"><p><strong>AVISO ACADÉMICO:</strong> Esta política describe el prototipo de Tappeame E.I.R.L. y las medidas que se deberían aplicar antes de iniciar operaciones comerciales.</p></div>
+    <h3>1. Datos mínimos</h3><p>El formulario de consultas solicita solo nombre, tipo de negocio, un canal de contacto opcional y la consulta. El formulario de pedidos solicita además DNI o RUC, celular y correo, necesarios para emitir el comprobante y consultar el pedido. Nunca se solicitan datos bancarios, contraseñas ni datos sensibles.</p>
+    <h3>2. Protección de los pedidos</h3><ul><li>Los datos se validan en el navegador y otra vez en el servidor.</li><li>Los pedidos se envían por HTTPS a una base de datos (Supabase) con reglas que impiden leerlos sin una cuenta de administrador.</li><li>Una clave única por envío evita pedidos duplicados.</li><li>El formulario de consultas sigue sin enviarse a ningún servidor.</li><li>No se instalan analíticas, píxeles publicitarios ni rastreadores.</li><li>El aviso académico puede cerrarse desde la “X” y su preferencia se guarda localmente.</li></ul>
+    <h3>3. Medidas implementadas</h3><p>HTTPS, autenticación del administrador, roles, historial de cambios, copias de seguridad diarias desde el equipo de la empresa y registro de errores de sincronización.</p>
+    <h3>4. Enlaces de terceros</h3><p>WhatsApp, Google, Instagram y otros servicios enlazados gestionan sus propios datos bajo sus políticas. Tappeame no comparte información adicional desde este prototipo.</p>
+    <p class="nota">Última actualización: octubre de 2026. Texto académico sujeto a revisión legal antes de operar.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-privacidad" aria-labelledby="t-priv">
+  <div class="dlg-cabeza"><h2 id="t-priv">Política de privacidad</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="aviso-pie"><p><strong>AVISO ACADÉMICO:</strong> Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</p></div>
+    <p class="nota">Última actualización: 18 de octubre de 2026. Normativa verificada en esa fecha. Este texto es un modelo académico y no constituye asesoría legal.</p>
+    <h3>1. Responsable</h3><p>TAPPEAME E.I.R.L. (proyecto académico), Jr. San Martín N.° 245, 2.° piso, Juliaca, San Román, Puno. Correo de contacto: contacto@tapreviewjuliaca.pe.</p>
+    <h3>2. Datos que se solicitan</h3><ul><li>Consultas: nombre, tipo de negocio, WhatsApp o correo (opcional) y el texto de la consulta.</li><li>Pedidos: nombre o razón social, tipo de negocio, ciudad, DNI o RUC, celular, correo, productos elegidos y observaciones.</li></ul><p>No se solicitan contraseñas, datos bancarios ni datos sensibles.</p>
+    <h3>3. Finalidad</h3><p>Responder la consulta realizada o gestionar el pedido (cotización, comprobante, entrega y seguimiento). Los datos no se usan para publicidad ni se ceden a terceros.</p>
+    <h3>4. Base legal</h3><p>El consentimiento previo, libre, expreso, informado e inequívoco del titular, conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, y a su Reglamento aprobado por el Decreto Supremo N.° 016-2024-JUS, vigente desde fines de marzo de 2025. Para cualquier comunicación publicitaria futura se tendrá en cuenta también la Ley N.° 32323.</p>
+    <h3>5. Tratamiento</h3><p>El formulario de consultas valida los datos en el navegador y <strong>no los envía ni almacena</strong>. Los pedidos sí se almacenan en la base de datos central de la empresa y se copian al sistema de gestión en Excel del equipo administrativo. Si se usa el botón de WhatsApp, el mensaje se gestiona directamente en la aplicación de WhatsApp, bajo las condiciones de su titular.</p>
+    <h3>6. Conservación</h3><p>Pedidos: mientras dure la relación comercial y los plazos tributarios aplicables. Implementación real: solo el tiempo necesario para atender la consulta, con un plazo máximo que deberá definirse 30 días desde la recepción de una consulta.</p>
+    <h3>7. Derechos del titular</h3><p>Puedes ejercer tus derechos de acceso, rectificación, cancelación, oposición y los demás reconocidos por la normativa vigente, escribiendo al correo de contacto. También puedes acudir a la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>
+    <h3>8. Modificación o eliminación</h3><p>Envía tu solicitud indicando tu nombre y el dato que deseas corregir o eliminar. Se responderá dentro de los plazos legales.</p>
+    <h3>9. Medidas de seguridad</h3><ul><li>Sitio sin rastreadores ni servicios externos.</li><li>Implementación real: conexión HTTPS, acceso restringido al titular, contraseñas seguras y autenticación de dos factores.</li></ul>
+    <h3>10. Proveedores externos</h3><p>Supabase (base de datos y autenticación) almacena los pedidos; GitHub Pages publica este sitio. Ninguno de ellos usa los datos con fines propios de publicidad.</p>
+    <h3>11. Obligaciones que dependen de la implementación real</h3><p>Antes de operar, el responsable deberá evaluar la inscripción del banco de datos personales ante la autoridad, la designación de un oficial de datos cuando corresponda y la actualización de esta política.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-consentimiento" aria-labelledby="t-cons">
+  <div class="dlg-cabeza"><h2 id="t-cons">Consentimiento de formularios</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="aviso-pie"><p><strong>AVISO ACADÉMICO:</strong> Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</p></div>
+    <p>Antes de enviar el formulario debes marcar, de forma voluntaria, la casilla:</p>
+    <p><em>“He leído y acepto la Política de Privacidad y autorizo el uso de mis datos únicamente para responder a mi solicitud.”</em></p>
+    <ul><li>La casilla nunca aparece marcada previamente.</li><li>Sin consentimiento, el formulario no se envía.</li><li>El consentimiento cubre solo la respuesta a tu consulta, no publicidad.</li><li>Puedes retirarlo en cualquier momento escribiendo al correo de contacto.</li></ul>
+  </div>
+</dialog>
+
+<dialog id="dlg-terminos" aria-labelledby="t-term">
+  <div class="dlg-cabeza"><h2 id="t-term">Términos y condiciones</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="aviso-pie"><p><strong>AVISO ACADÉMICO:</strong> Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</p></div>
+    <h3>1. Naturaleza del sitio</h3><p>Sitio académico que presenta un proyecto empresarial. No es una tienda en línea.</p>
+    <h3>2. Sin oferta comercial vigente</h3><p>Los precios son referenciales y no obligan a ninguna venta. Los pedidos en línea son solicitudes: no constituyen una venta hasta que la empresa confirma la cotización. El sitio no recibe pagos.</p>
+    <h3>3. Producto descrito</h3><p>Placa acrílica con base de madera, chip NFC y código QR configurados con el enlace oficial de un negocio. Las especificaciones son de diseño y podrían cambiar.</p>
+    <h3>4. Imágenes conceptuales</h3><p>Las imágenes son diseños conceptuales, no fotografías de clientes ni de productos entregados. Los códigos QR mostrados son ilustrativos.</p>
+    <h3>5. Responsabilidad del usuario</h3><p>Usar el sitio de buena fe, proporcionar datos veraces en el formulario y no intentar alterar su funcionamiento.</p>
+    <h3>6. Uso indebido</h3><p>Se prohíbe copiar el sitio para presentarlo como una oferta real, suplantar a la empresa o usar sus contenidos con fines engañosos.</p>
+    <h3>7. Propiedad intelectual</h3><p>Textos, logotipo e ilustraciones pertenecen al autor del proyecto. Las marcas de terceros pertenecen a sus titulares.</p>
+    <h3>8. Enlaces externos</h3><p>Los enlaces a WhatsApp u otras plataformas se rigen por las condiciones de sus titulares.</p>
+    <h3>9. Limitación de responsabilidad</h3><p>La información es académica y no debe usarse como base única para decisiones comerciales o financieras.</p>
+    <h3>10. Modificaciones</h3><p>Estos términos pueden actualizarse; la fecha de actualización se indicará en esta ventana.</p>
+    <h3>11. Legislación aplicable</h3><p>Legislación de la República del Perú.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-cookies" aria-labelledby="t-cook">
+  <div class="dlg-cabeza"><h2 id="t-cook">Política de cookies</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="aviso-pie"><p><strong>AVISO ACADÉMICO:</strong> Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</p></div>
+    <p><strong>Este sitio no utiliza cookies no esenciales.</strong> No instala cookies analíticas, publicitarias ni de seguimiento, y no incluye Google Analytics, Meta Pixel, Hotjar ni servicios similares.</p>
+    <div class="tabla-envoltura"><table><caption>Tipos de almacenamiento</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Uso en este sitio</th></tr></thead><tbody>
+      <tr><td>Técnicas o necesarias</td><td>Un registro local (<code>localStorage</code>) que recuerda tu decisión sobre este aviso. No es una cookie y no sale de tu navegador.</td></tr>
+      <tr><td>De preferencias</td><td>Solo si las permites: recordar el modo de alto contraste.</td></tr>
+      <tr><td>Analíticas</td><td>No se utilizan.</td></tr>
+      <tr><td>Publicitarias o de seguimiento</td><td>No se utilizan.</td></tr></tbody></table></div>
+    <h3>Si en el futuro se agregan analíticas</h3><p>Se desactivarán por defecto, se pedirá consentimiento previo, se identificará al proveedor, los datos que recopila y el enlace a su política, y podrás cambiar tu decisión desde “Preferencias de cookies” en el pie de página.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-reembolsos" aria-labelledby="t-reem">
+  <div class="dlg-cabeza"><h2 id="t-reem">Política de reembolsos</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="aviso-pie"><p><strong>AVISO ACADÉMICO:</strong> Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</p></div>
+    <p><strong>Este sitio web no procesa pagos ni realiza ventas en línea. Por tratarse de un prototipo académico, no se efectúan cobros, pedidos ni reembolsos a través de esta página.</strong></p>
+    <p>Si en el futuro se habilitan pagos, esta política se actualizará para incluir: plazo de solicitud, casos aceptados, tratamiento de productos personalizados, productos defectuosos, gastos de envío, medio de devolución, tiempo de respuesta y canal de atención.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-creditos" aria-labelledby="t-cred">
+  <div class="dlg-cabeza"><h2 id="t-cred">Imágenes y marcas</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="aviso-pie"><p><strong>AVISO ACADÉMICO:</strong> Tappeame E.I.R.L. es un proyecto empresarial desarrollado con fines académicos. La empresa aún no se encuentra en operaciones comerciales formales. La información, precios, proyecciones e imágenes corresponden a una propuesta académica y no constituyen una oferta comercial vigente.</p></div>
+    <div class="tabla-envoltura"><table><caption>Origen de los recursos visuales</caption><thead><tr><th scope="col">Recurso</th><th scope="col">Origen</th></tr></thead><tbody>
+      <tr><td>Placas en restaurante, barbería, hotel y gimnasio</td><td>Diseños conceptuales proporcionados por el autor del proyecto, editados para mostrar el nombre Tappeame. Sin marcas de agua.</td></tr>
+      <tr><td>Placas de cafetería, tienda, clínica y negocio presencial</td><td>Ilustraciones vectoriales propias creadas para este sitio.</td></tr>
+      <tr><td>Logotipo de Tappeame</td><td>Diseño propio del proyecto.</td></tr>
+      <tr><td>Íconos</td><td>Íconos genéricos propios en SVG; no reproducen logotipos oficiales.</td></tr>
+      <tr><td>Tipografía Poppins</td><td>Indian Type Foundry, licencia SIL Open Font License.</td></tr></tbody></table></div>
+    <p style="margin-top:1rem">Google, Google Maps, WhatsApp e Instagram son marcas de sus respectivos titulares. Se mencionan solo como canales compatibles; no existe alianza ni respaldo oficial.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-accesibilidad" aria-labelledby="t-acc">
+  <div class="dlg-cabeza"><h2 id="t-acc">Accesibilidad</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <p>El sitio busca cumplir los criterios principales de las pautas WCAG 2.2, nivel AA.</p>
+    <ul><li>Enlace para saltar al contenido y navegación completa con Tab.</li><li>Foco visible en todos los controles.</li><li>Modo de alto contraste en la cabecera.</li><li>Ventanas que se cierran con Esc y devuelven el foco.</li><li>Errores del formulario con texto e ícono, no solo con color.</li><li>Respeto de la preferencia de movimiento reducido del sistema.</li></ul>
+    <h3>Comprobación automática de esta página</h3>
+    <ul class="chequeo" id="chequeo" aria-live="polite"></ul>
+  </div>
+</dialog>
+
+<dialog id="dlg-pref" aria-labelledby="t-pref">
+  <div class="dlg-cabeza"><h2 id="t-pref">Preferencias de cookies</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="toggle"><div><strong>Necesarias</strong><p>Recordar tu decisión sobre este aviso. Siempre activas.</p></div><input type="checkbox" checked disabled aria-label="Necesarias, siempre activas"></div>
+    <div class="toggle"><div><label for="pref-preferencias"><strong>Preferencias</strong></label><p>Recordar el modo de alto contraste en este navegador.</p></div><input type="checkbox" id="pref-preferencias"></div>
+    <div class="toggle"><div><strong>Analíticas</strong><p>No se utilizan en este sitio.</p></div><input type="checkbox" disabled aria-label="Analíticas, no se utilizan"></div>
+    <div class="toggle"><div><strong>Publicitarias</strong><p>No se utilizan en este sitio.</p></div><input type="checkbox" disabled aria-label="Publicitarias, no se utilizan"></div>
+    <p style="margin-top:1.2rem"><button type="button" class="btn" id="pref-guardar">Guardar preferencias</button></p>
+  </div>
+</dialog>
+
+<div class="transicion-pagina" id="transicion-pagina" aria-hidden="true"></div>
+
+
+<script src="script.js" defer></script>
+<script src="carrito.js" defer></script>
+<script src="paginas.js" defer></script>
+<script src="datos_dashboard.js" defer></script>
+<script src="gerencia.js" defer></script>
+</body>
+</html>

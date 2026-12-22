@@ -1,0 +1,54 @@
+/* =====================================================================
+   TAPPEAME E.I.R.L. — Estilos de pedidos en línea y seguimiento
+   Usa las mismas variables, tipografía y componentes del sitio.
+   ===================================================================== */
+.tp-pedido{grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,1rem + 3vw,3.5rem);align-items:start}
+.tp-sub{color:var(--navy);margin-bottom:1rem}
+.tp-catalogo{display:grid;gap:.9rem}
+.tp-producto{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius-l);padding:1rem 1.1rem;transition:border-color .2s,box-shadow .2s}
+.tp-producto:focus-within,.tp-producto:hover{border-color:var(--signal-ink);box-shadow:0 14px 30px -22px rgba(28,91,194,.8)}
+.tp-producto h3{font-size:1.05rem;margin:0 0 .2rem;color:var(--navy)}
+.tp-producto p{margin:0;font-size:.9rem;color:var(--muted)}
+.tp-producto .tp-precio{margin-top:.35rem;font-weight:700;color:var(--ink);font-size:1rem}
+.tp-producto .tp-precio small{font-weight:400;color:var(--muted)}
+.tp-muestra{inline-size:64px;block-size:64px;border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tp-muestra-pl-neg{background:linear-gradient(135deg,#1b1f2a,#3a4152)}
+.tp-muestra-pl-bla{background:linear-gradient(135deg,#ffffff,#dfe6f1);color:var(--navy)}
+.tp-muestra-pl-bam{background:linear-gradient(135deg,#d9b26f,#a87a3b)}
+.tp-cant input{inline-size:64px}
+.tp-resumen{margin-top:1rem;background:var(--paper);border-radius:var(--radius-l);padding:1rem 1.2rem;border:1.5px dashed var(--line)}
+.tp-resumen ul{list-style:none;margin:0;padding:0}
+.tp-resumen li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-bottom:1px solid var(--line)}
+.tp-total{display:flex;justify-content:space-between;margin:.6rem 0 0;font-size:1.1rem;color:var(--navy)}
+.tp-trampa{position:absolute!important;left:-9999px;inline-size:1px;block-size:1px;overflow:hidden}
+.tp-ok{text-align:left}
+.tp-ok-cabeza{display:flex;align-items:center;gap:.6rem;color:var(--ok,#13804b)}
+.tp-ok-cabeza h3{margin:0;color:var(--navy)}
+.tp-codigo{font-size:clamp(1.5rem,1.2rem + 1.5vw,2.1rem);font-weight:700;letter-spacing:.04em;color:var(--signal-ink);background:var(--ice-2);border-radius:var(--radius-s);padding:.6rem .9rem;display:inline-block;margin:.2rem 0 1rem}
+.tp-datos{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin:.6rem 0 1rem}
+.tp-datos dt{font-size:.8rem;color:var(--muted)}
+.tp-datos dd{margin:0;font-weight:700;color:var(--ink)}
+.tp-acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.tp-estado{display:inline-block;padding:.2rem .7rem;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--ice-2);color:var(--navy)}
+.tp-PENDIENTE{background:#FFF1C2;color:#6B4A00}.tp-APROBADO{background:#DCEBFF;color:#123E87}.tp-VENDIDO{background:#E8E0FF;color:#3E2391}
+.tp-ENTREGADO{background:#D7F5E5;color:#0E5C35}.tp-RECHAZADO,.tp-CANCELADO{background:#FDE2E1;color:#7A1712}
+.tp-aviso{display:flex;flex-direction:column;gap:.3rem;border-radius:var(--radius-s);padding:.9rem 1rem;background:var(--ice-2);color:var(--navy)}
+.tp-aviso-error{background:#FDECEA;color:#5F130E;border:2px solid var(--err)}
+.tp-seguimiento{grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,1rem + 3vw,3.5rem);align-items:start}
+.tp-form-seg{background:var(--paper);border-radius:var(--radius-l);padding:1.2rem;margin-top:1rem;box-shadow:0 30px 60px -45px rgba(0,0,0,.6)}
+.tp-seg{background:var(--paper);border-radius:var(--radius-l);padding:1.3rem 1.4rem;box-shadow:0 30px 60px -45px rgba(0,0,0,.6)}
+.tp-seg-cab{font-size:1.05rem;color:var(--navy);margin-top:0}
+.tp-linea{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;counter-reset:paso}
+.tp-linea li{position:relative;padding-top:1.6rem;font-size:.82rem;color:var(--muted)}
+.tp-linea li::before{content:"";position:absolute;top:.35rem;left:0;right:0;height:4px;border-radius:4px;background:var(--line)}
+.tp-linea li.hecho::before{background:var(--signal-ink)}
+.tp-linea li.actual strong{color:var(--signal-ink)}
+.tp-linea li.rechazo::before{background:var(--err)}
+.tp-linea strong{display:block;color:var(--ink);font-size:.88rem}
+.tp-tabla{width:100%;border-collapse:collapse;font-size:.9rem;margin:.6rem 0}
+.tp-tabla th,.tp-tabla td{text-align:left;padding:.45rem .3rem;border-bottom:1px solid var(--line)}
+.tp-tabla th{color:var(--muted);font-weight:500}
+@media (max-width:900px){.tp-pedido,.tp-seguimiento{grid-template-columns:1fr}}
+@media (max-width:520px){.tp-producto{grid-template-columns:auto 1fr}.tp-producto .tp-cant{grid-column:1 / -1;justify-content:flex-end}.tp-linea{grid-template-columns:1fr 1fr}}
+html.alto-contraste .tp-producto,html.alto-contraste .tp-resumen,html.alto-contraste .tp-seg,html.alto-contraste .tp-form-seg{background:#fff!important;color:#000!important;border-color:#000!important}
+html.alto-contraste .tp-producto *,html.alto-contraste .tp-seg *{color:#000!important}
